@@ -21,6 +21,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// The Twin Observatory: three hand-drawn scenes, twelve differences each,
+// handed in with four deterministic showcase screenshots.
+const GAME_TITLE = 'The Twin Observatory — Spot the Difference';
+console.log(`Handing in ${GAME_TITLE}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
