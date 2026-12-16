@@ -22,7 +22,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // The Twin Observatory: three hand-drawn scenes, twelve differences each,
-// handed in with four deterministic showcase screenshots.
+// handed in with four deterministic showcase screenshots. Round-2 iteration:
+// aurora and a snowy ridge over the observatory, plant shelves and flower
+// beds in the conservatory, a lit skyline and fellow passengers on the night
+// platform — same twelve differences per scene, far denser pictures.
 const GAME_TITLE = 'The Twin Observatory — Spot the Difference';
 console.log(`Handing in ${GAME_TITLE}`);
 
