@@ -311,7 +311,7 @@ function mark(x,y,isTwin){
   }else{
     streak=0;timeLeft=Math.max(0,timeLeft-5);wrongMark={x,y,twin:isTwin,at:performance.now()};
     beep(180,.2,'square');
-    say('Nothing changed there — <b>−5 seconds</b>, streak lost.');
+    say('Nothing changed there — <b>−5 seconds</b>, streak lost. '+(12-found.size)+' still hiding.');
     render();
     if(timeLeft<=0)endScene(false);
   }
