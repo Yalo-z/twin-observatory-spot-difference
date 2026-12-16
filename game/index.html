@@ -6,8 +6,9 @@
 <title>The Twin Observatory — Spot the Difference</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0d1526; color: #f3ead2; font-family: Georgia, 'Times New Roman', serif;
-         min-height: 100vh; padding: 18px 22px 14px; }
+  body { background: radial-gradient(1100px 520px at 50% -80px, #27406e 0%, #16264d 45%, #0d1526 100%);
+         color: #f3ead2; font-family: Georgia, 'Times New Roman', serif;
+         min-height: 100vh; padding: 14px 22px 10px; }
   header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   h1 { font-size: 34px; letter-spacing: 1px; color: #ffd97a; }
   h1 .sub { font-size: 17px; color: #b9c6e4; letter-spacing: 3px; text-transform: uppercase; margin-left: 12px; }
@@ -26,7 +27,8 @@
   .board { flex: 1; position: relative; }
   .board .tag { position: absolute; top: 10px; left: 12px; background: rgba(13,21,38,.78);
                 padding: 3px 12px; border-radius: 999px; font-size: 14px; letter-spacing: 2px; z-index: 2; }
-  canvas { width: 100%; display: block; border: 3px solid #3a4f7d; border-radius: 14px; cursor: crosshair; background: #16264d; }
+  canvas { width: 100%; display: block; border: 3px solid #d9b45c; border-radius: 14px; cursor: crosshair; background: #16264d;
+           box-shadow: 0 14px 34px rgba(0,0,0,.55), 0 0 0 5px rgba(217,180,92,.14); }
   #status { margin-top: 10px; font-size: 17px; min-height: 24px; color: #d9e2f5; }
   #status b { color: #ffd97a; }
   footer { margin-top: 4px; font-size: 14px; color: #8494b8; }
@@ -84,11 +86,38 @@ function owl(c,x,y,eyesOpen){E(c,x,y,17,22,'#8a6a4a');E(c,x,y+6,11,14,'#d9c39a')
   if(eyesOpen){C(c,x-7,y-8,3,'#16264d');C(c,x+7,y-8,3,'#16264d');}else{L(c,x-11,y-8,x-3,y-8,'#16264d',2);L(c,x+3,y-8,x+11,y-8,'#16264d',2);}
   T(c,x-3,y-2,x+3,y-2,x,y+4,'#e8a33d');}
 function windowLit(c,x,y,w,h,lit){R(c,x,y,w,h,lit?'#ffd97a':'#31456e');c.strokeStyle='#e8dcc0';c.lineWidth=3;c.strokeRect(x,y,w,h);L(c,x+w/2,y,x+w/2,y+h,'#e8dcc0',2);L(c,x,y+h/2,x+w,y+h/2,'#e8dcc0',2);}
+/* ---------- v2 richness helpers (identical on both twins) ---------- */
+function grad(c,y0,y1,col0,col1){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,col0);g.addColorStop(1,col1);c.fillStyle=g;c.fillRect(0,y0,640,y1-y0);}
+function pine(c,x,y,s,col){R(c,x-3*s,y-14*s,6*s,14*s,'#4a3220');T(c,x-24*s,y-10*s,x+24*s,y-10*s,x,y-52*s,col);T(c,x-18*s,y-34*s,x+18*s,y-34*s,x,y-72*s,col);T(c,x-12*s,y-56*s,x+12*s,y-56*s,x,y-90*s,col);}
+function cloud(c,x,y,s,col){c.globalAlpha=.8;E(c,x,y,44*s,15*s,col);E(c,x-30*s,y+5*s,30*s,11*s,col);E(c,x+32*s,y+5*s,32*s,12*s,col);E(c,x+2*s,y-10*s,28*s,13*s,col);c.globalAlpha=1;}
+function stringLights(c,x1,y1,x2,y2,sag,n){c.strokeStyle='rgba(20,26,44,.85)';c.lineWidth=2;c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo((x1+x2)/2,Math.max(y1,y2)+sag,x2,y2);c.stroke();
+  const cols=['#ffd97a','#ff8a7a','#7ae0c8','#ffb84d','#e86ab0'];
+  for(let i=1;i<n;i++){const t=i/n,u=1-t;const x=u*u*x1+2*u*t*(x1+x2)/2+t*t*x2;const y=u*u*y1+2*u*t*(Math.max(y1,y2)+sag)+t*t*y2;
+    c.globalAlpha=.28;C(c,x,y+7,11,cols[i%5]);c.globalAlpha=1;C(c,x,y+7,4.5,cols[i%5]);}}
+function flowers(c,seed,y0,y1,n){const rnd=seeded(seed);const cols=['#ff8ab0','#ffd97a','#ff7a5a','#c89aff','#fff3f8','#ffb84d'];
+  for(let i=0;i<n;i++){const x=8+rnd()*624,y=y0+rnd()*(y1-y0);L(c,x,y,x,y-7,'#2e7d52',2);C(c,x,y-9,3.6,cols[i%6]);C(c,x,y-9,1.4,'#fff8e8');}}
+function sparkles(c,seed,n,ymax){const rnd=seeded(seed);for(let i=0;i<n;i++){const x=rnd()*640,y=rnd()*ymax;star(c,x,y,3.5+rnd()*3,rnd()>.4?'#fff3c8':'#bfe0ff');}}
+function grassTufts(c,seed,y,n,col){const rnd=seeded(seed);for(let i=0;i<n;i++){const x=rnd()*640;L(c,x,y,x-4,y-11,col,2);L(c,x,y,x,y-14,col,2);L(c,x,y,x+4,y-11,col,2);}}
 
 /* ---------- scene 1: the observatory ---------- */
 function drawObservatory(c,v){
-  R(c,0,0,640,480,'#16264d');R(c,0,120,640,120,'#1b2f5c');R(c,0,240,640,110,'#22386a');
-  stars(c,42,110,300);
+  grad(c,0,480,'#0b1738','#2b4a7d');
+  // aurora ribbons
+  for(const[off,col]of[[0,'rgba(64,224,180,.20)'],[26,'rgba(122,160,255,.16)'],[52,'rgba(232,106,176,.12)']]){
+    c.fillStyle=col;c.beginPath();c.moveTo(-20,66+off);
+    c.bezierCurveTo(160,10+off,300,120+off,470,44+off);c.bezierCurveTo(560,8+off,620,40+off,660,26+off);
+    c.lineTo(660,74+off);c.bezierCurveTo(500,116+off,320,168+off,150,92+off);c.bezierCurveTo(70,58+off,10,92+off,-20,104+off);c.closePath();c.fill();}
+  stars(c,42,170,320);sparkles(c,7,26,300);
+  cloud(c,196,58,.8,'#31456e');cloud(c,452,150,.65,'#2b4066');cloud(c,84,196,.55,'#2b4066');
+  // small companion planets + shooting star (same both sides)
+  C(c,252,66,11,'#7ae0c8');c.strokeStyle='rgba(255,217,122,.8)';c.lineWidth=3;c.beginPath();c.ellipse(252,66,20,6,-.3,0,7);c.stroke();
+  C(c,356,128,8,'#e86ab0');C(c,168,138,6,'#ffb84d');
+  L(c,150,238,214,206,'rgba(255,255,255,.85)',3);L(c,158,244,206,218,'rgba(180,210,255,.5)',2);C(c,216,205,3.5,'#fff');
+  // snowy mountain ridge
+  c.fillStyle='#24365e';c.beginPath();c.moveTo(0,356);
+  for(const[mx,my]of[[70,272],[140,330],[215,258],[300,338],[385,266],[470,334],[555,276],[640,344]])c.lineTo(mx,my);
+  c.lineTo(640,380);c.lineTo(0,380);c.closePath();c.fill();
+  for(const[mx,my]of[[70,272],[215,258],[385,266],[555,276]]){T(c,mx-20,my+26,mx+20,my+26,mx,my,'#e8eefc');}
   // ringed planet (diff 1: ring vanishes)
   C(c,92,82,26,'#e8b07a');C(c,82,74,7,'#d99a5c');C(c,104,92,5,'#d99a5c');
   if(!v(1)){c.strokeStyle='#ffd97a';c.lineWidth=5;c.beginPath();c.ellipse(92,82,46,13,-.35,0,7);c.stroke();}
@@ -99,6 +128,10 @@ function drawObservatory(c,v){
   else{C(c,535,64,6,'#e2d3ac');C(c,556,84,4,'#e2d3ac');}
   // hills
   E(c,90,520,300,150,'#1e4636');E(c,560,530,320,160,'#25543f');R(c,0,428,640,52,'#1a3d2f');
+  for(const[px,ps]of[[18,.8],[52,.62],[168,.7],[440,.66],[612,.85],[478,.55]])pine(c,px,436,ps,'#173d2c');
+  stringLights(c,96,330,232,352,34,9);stringLights(c,398,352,548,326,34,9);
+  flowers(c,11,442,476,46);grassTufts(c,13,478,40,'#357a52');
+  for(let i=0;i<16;i++){const fx=20+((i*83)%600),fy=396+((i*37)%52);c.globalAlpha=.35;C(c,fx,fy,6,'#ffe9a8');c.globalAlpha=1;C(c,fx,fy,2,'#fff3c8');}
   // observatory building
   R(c,205,318,200,112,'#e8dcc0');R(c,205,318,200,14,'#c9b48c');
   for(let x=222;x<400;x+=26)L(c,x,332,x,430,'#d8c8a4',2);
@@ -116,6 +149,13 @@ function drawObservatory(c,v){
   windowLit(c,228,348,34,44,v(6));windowLit(c,356,348,34,44,true);
   R(c,292,368,40,62,v(7)?'#2e7d6b':'#8a4a6b');C(c,324,400,4,'#ffd97a');
   c.strokeStyle='#e8dcc0';c.lineWidth=3;c.strokeRect(292,368,40,62);
+  // building dressing: stone courses, ivy, wreath, crates, star chart board
+  for(let y=340;y<428;y+=16)L(c,205,y,405,y,'rgba(160,132,92,.45)',2);
+  for(let i=0;i<14;i++){C(c,212+((i*29)%26),332+i*7,6,i%2?'#2e7d52':'#3e9a6a');C(c,392+((i*17)%14),336+i*7,5,i%2?'#357a52':'#2e6b4a');}
+  ring(c,312,386,11,'#2e7d52',5);C(c,304,378,3,'#e84a5a');C(c,320,378,3,'#ffd97a');C(c,312,394,3,'#e86ab0');
+  R(c,420,398,34,32,'#8a5a2a');L(c,420,398,454,430,'#6e4520',3);L(c,454,398,420,430,'#6e4520',3);
+  R(c,176,402,30,28,'#a06a34');L(c,176,402,206,430,'#7a4e22',3);L(c,206,402,176,430,'#7a4e22',3);
+  C(c,437,392,9,'#e8b07a');ring(c,437,392,13,'#ffd97a',2);
   // trees, owl (diff 8 eyes), apples (diff 9)
   tree(c,96,392,1,'#2e6b4a');tree(c,548,386,1.1,'#357a52');
   L(c,96,352,140,338,'#5a3d26',6);owl(c,118,316,!v(8));
@@ -133,11 +173,29 @@ function drawObservatory(c,v){
 /* ---------- scene 2: the conservatory ---------- */
 function plant(c,x,y,s,col){for(let i=-2;i<=2;i++){c.save();c.translate(x,y);c.rotate(i*.42);E(c,0,-34*s,11*s,38*s,col);c.restore();}}
 function drawConservatory(c,v){
-  R(c,0,0,640,480,'#f2e8cf');
+  grad(c,0,480,'#f7e3b8','#e8f0d0');
+  // garden backdrop outside the glass
+  for(const[px,ps]of[[16,.9],[624,.95],[52,.6],[592,.62]])pine(c,px,452,ps,'#7fae8a');
+  cloud(c,110,52,.7,'#fff8e8');cloud(c,530,44,.6,'#fff8e8');
+  flowers(c,21,452,478,30);
   // glass arch
   c.fillStyle='#bfe0d8';c.beginPath();c.moveTo(40,480);c.lineTo(40,210);c.quadraticCurveTo(40,40,320,40);c.quadraticCurveTo(600,40,600,210);c.lineTo(600,480);c.closePath();c.fill();
   c.strokeStyle='#4a7a6a';c.lineWidth=5;c.stroke();
   for(const x of[140,240,400,500])L(c,x,480,x,110,'rgba(74,122,106,.55)',3);
+  // glass shine + hanging vines + bunting
+  c.fillStyle='rgba(255,255,255,.20)';
+  for(const gx of[96,268,452]){c.beginPath();c.moveTo(gx,452);c.lineTo(gx+44,452);c.lineTo(gx+118,120);c.lineTo(gx+86,120);c.closePath();c.fill();}
+  for(const vx of[86,196,444,574]){L(c,vx,84,vx+8,196,'#3e9a6a',3);for(let i=0;i<6;i++)E(c,vx+((i%2)?10:-4),104+i*17,8,5,i%2?'#3e9a6a':'#2e7d52',i%2?.6:-.6);}
+  stringLights(c,70,150,250,116,40,8);stringLights(c,392,116,574,152,40,8);
+  // plant shelves with colourful pots (same both sides)
+  for(const[sx,sy]of[[58,300],[486,292]]){R(c,sx,sy,96,8,'#8a5a2a');R(c,sx,sy+34,96,8,'#8a5a2a');
+    const potCols=['#e86a5a','#2e7d9b','#e8a33d','#7a5ae8'];
+    for(let i=0;i<4;i++){plant(c,sx+14+i*24,sy-4,.34,i%2?'#2e7d52':'#3e9a6a');T(c,sx+4+i*24,sy-6,sx+24+i*24,sy-6,sx+14+i*24,sy+8,potCols[i]);}
+    for(let i=0;i<4;i++){C(c,sx+14+i*24,sy+22,8,potCols[(i+2)%4]);star(c,sx+14+i*24,sy+22,4,'#fff8e8');}}
+  // extra butterflies + bees
+  for(const[bx,by,bc2]of[[212,196,'#ffb84d'],[428,226,'#7ae0c8'],[168,262,'#e86ab0']]){
+    E(c,bx-8,by,9,6,bc2,-.6);E(c,bx+8,by,9,6,bc2,.6);E(c,bx,by+2,3,8,'#31456e');}
+  for(const[bx,by]of[[262,286],[392,272]]){E(c,bx,by,9,7,'#ffd97a');L(c,bx-3,by-6,bx-3,by+6,'#31456e',3);L(c,bx+3,by-6,bx+3,by+6,'#31456e',3);E(c,bx,by-10,7,4,'rgba(255,255,255,.8)');}
   c.beginPath();c.arc(320,300,262,Math.PI*1.15,Math.PI*1.85);c.strokeStyle='rgba(74,122,106,.55)';c.lineWidth=3;c.stroke();
   // sun (diff 0: rays appear)
   if(v(0))for(let i=0;i<8;i++){const a=i*Math.PI/4;L(c,320+34*Math.cos(a),86+34*Math.sin(a),320+48*Math.cos(a),86+48*Math.sin(a),'#e8a33d',5);}
@@ -167,6 +225,12 @@ function drawConservatory(c,v){
   const top=v(6)?282:296;
   for(const dx of[-64,-32,0,32,64]){c.beginPath();c.moveTo(320,322);c.quadraticCurveTo(320+dx*.6,top,320+dx,414);c.stroke();}
   if(!v(9)){E(c,366,338,13,9,'#e8a33d');C(c,378,332,7,'#e8a33d');T(c,384,332,394,335,384,338,'#e84a5a');L(c,362,346,362,354,'#8a5a2a',2);}
+  // flower beds + stepping stones + garden gnome (same both sides)
+  E(c,120,446,86,17,'#6e4520');E(c,520,446,86,17,'#6e4520');
+  flowers(c,31,428,452,40);
+  for(const sx of[252,292,348,388])E(c,sx,452,17,7,'#c9d4c0');
+  C(c,596,408,10,'#f2c49a');T(c,584,402,608,402,596,372,'#e84a5a');E(c,596,428,13,16,'#2e7d9b');C(c,592,406,2,'#31456e');C(c,600,406,2,'#31456e');
+  E(c,44,432,15,10,'#e8dcc0');C(c,56,424,8,'#e8dcc0');L(c,38,424,30,414,'#c9b48c',3);C(c,58,422,2,'#31456e');
   // floor tiles (diff 10: one diamond colour)
   R(c,0,446,640,34,'#e0cfa8');
   for(let x=32;x<640;x+=64){c.save();c.translate(x,463);c.rotate(Math.PI/4);R(c,-9,-9,18,18,(v(10)&&x===224)?'#e84a5a':'#4a7a6a');c.restore();}
@@ -180,7 +244,14 @@ function drawConservatory(c,v){
 
 /* ---------- scene 3: the night platform ---------- */
 function drawPlatform(c,v){
-  R(c,0,0,640,480,'#141f3a');R(c,0,150,640,150,'#1a2a4d');stars(c,99,80,220);
+  grad(c,0,480,'#0d1730','#2b3a63');stars(c,99,130,240);sparkles(c,17,18,210);
+  cloud(c,180,52,.75,'#26365e');cloud(c,430,40,.6,'#26365e');
+  // city skyline with lit windows behind the station
+  const towers=[[0,150,54],[420,132,62],[486,168,48],[168,176,44],[540,120,56],[596,158,44]];
+  for(const[tx,ty,tw]of towers){R(c,tx,ty,tw,400-ty,'#1b2947');
+    for(let wy=ty+16;wy<392;wy+=26)for(let wx=tx+9;wx<tx+tw-10;wx+=18)
+      R(c,wx,wy,9,13,((wx*7+wy*13)%5<2)?'#ffd97a':'#31456e');}
+  stringLights(c,20,196,210,168,36,8);stringLights(c,430,166,626,196,36,8);
   // moon (diff 1: full -> crescent)
   C(c,578,64,26,'#f6ecd2');if(v(1))C(c,592,56,22,'#141f3a');else{C(c,568,56,5,'#e2d3ac');}
   // wires + birds (diff 2: one bird leaves)
@@ -207,6 +278,17 @@ function drawPlatform(c,v){
   R(c,196,352,428,14,v(3)?'#ffd97a':'#e84a5a');
   // windows; passenger (diff 4) in the second
   for(let i=0;i<4;i++){const wx=222+i*86;windowLit(c,wx,278,58,52,true);}
+  // fellow passengers, curtains, reading lamps (same both sides)
+  for(const[px,skin,shirt,hair]of[[251,'#f2c49a','#2ec4b6','#2a1e14'],[423,'#c98a5a','#ffd97a','#14100c'],[509,'#f2c49a','#e86ab0','#6e4520']]){
+    C(c,px,302,12,skin);c.fillStyle=hair;c.beginPath();c.arc(px,296,12,Math.PI*1.05,Math.PI*1.95);c.fill();E(c,px,330,16,11,shirt);
+    C(c,px-4,302,1.8,'#16264d');C(c,px+4,302,1.8,'#16264d');}
+  for(let i=0;i<4;i++){const wx=222+i*86;R(c,wx,278,10,52,'rgba(168,58,90,.85)');R(c,wx+48,278,10,52,'rgba(168,58,90,.85)');}
+  // carriage rivets, roof vents, destination board, headlamp glow
+  for(let x=210;x<616;x+=26)C(c,x,266,3,'#a8cbe8');
+  for(const vx of[262,368,474]){R(c,vx,222,42,16,'#245a75');L(c,vx+6,230,vx+36,230,'#7fa6c9',3);}
+  R(c,286,214,92,24,'#12203a');c.strokeStyle='#ffd97a';c.lineWidth=2;c.strokeRect(286,214,92,24);
+  c.fillStyle='#ffd97a';c.font='bold 14px Georgia';c.textAlign='center';c.fillText('STARLIGHT EXPRESS',332,231);
+  c.globalAlpha=.25;C(c,612,344,30,'#ffe9a8');c.globalAlpha=1;C(c,612,344,9,'#fff3c8');ring(c,612,344,11,'#31456e',3);
   if(!v(4)){C(c,337,300,13,'#8a5a3d');E(c,337,330,17,12,'#e86ab0');C(c,337,288,13,'#3a2a1e');}
   // door (diff 5: open)
   if(v(5)){R(c,552,272,56,106,'#12203a');R(c,608,272,16,106,'#245a75');}
@@ -224,6 +306,12 @@ function drawPlatform(c,v){
   // luggage (diff 6: top case colour)
   R(c,150,414,72,42,'#8a5a2a');L(c,150,435,222,435,'#6e4520',4);R(c,178,414,10,42,'#ffd97a');
   R(c,162,384,52,32,v(6)?'#2e7d6b':'#a03a5a');R(c,182,384,9,32,'#ffd97a');
+  // platform dressing: bench, trolley, parcels, pigeons, snowfall (same both sides)
+  for(const bx of[64,470]){R(c,bx,428,86,9,'#8a5a2a');R(c,bx,412,86,8,'#a06a34');R(c,bx+6,437,8,14,'#31456e');R(c,bx+72,437,8,14,'#31456e');}
+  R(c,330,420,52,34,'#c96a4a');L(c,330,437,382,437,'#a04e32',3);L(c,356,420,356,454,'#ffd97a',4);
+  R(c,392,430,40,26,'#2e7d9b');L(c,412,430,412,456,'#ffd97a',4);
+  for(const[px,py]of[[238,462],[432,466],[586,462]]){E(c,px,py,13,9,'#8a9ab0');C(c,px+12,py-7,6,'#7a8ab0');T(c,px+17,py-7,px+24,py-5,px+17,py-3,'#e8a33d');T(c,px-12,py,px-26,py+5,px-12,py+6,'#6a7a9a');C(c,px+13,py-8,1.6,'#16264d');}
+  {const rnd=seeded(55);c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<70;i++){c.beginPath();c.arc(rnd()*640,rnd()*430,1.4+rnd()*1.8,0,7);c.fill();}}
   // cat on platform (diff 8: tail)
   cat(c,268,448,'#7a8ab0',!v(8));
 }
