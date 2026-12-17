@@ -108,6 +108,14 @@ function drawObservatory(c,v){
     c.bezierCurveTo(160,10+off,300,120+off,470,44+off);c.bezierCurveTo(560,8+off,620,40+off,660,26+off);
     c.lineTo(660,74+off);c.bezierCurveTo(500,116+off,320,168+off,150,92+off);c.bezierCurveTo(70,58+off,10,92+off,-20,104+off);c.closePath();c.fill();}
   stars(c,42,170,320);sparkles(c,7,26,300);
+  // milky-way band + snowman + fox (same both sides)
+  c.save();c.translate(320,150);c.rotate(-.32);c.globalAlpha=.13;E(c,0,0,360,44,'#dfe8ff');c.globalAlpha=.10;E(c,-40,10,300,26,'#fff3c8');c.restore();c.globalAlpha=1;
+  {const rnd=seeded(123);for(let i=0;i<90;i++){const t=rnd(),x=40+t*560,y=238-t*176+(rnd()-.5)*56;C(c,x,y,.8+rnd()*1.6,rnd()>.3?'#e8eeff':'#ffd97a');}}
+  C(c,592,448,16,'#f2f6fc');C(c,592,424,11,'#f2f6fc');T(c,592,424,608,428,592,432,'#e8913d');
+  C(c,588,420,2,'#16264d');C(c,596,420,2,'#16264d');R(c,581,409,22,6,'#31456e');R(c,585,396,14,14,'#31456e');
+  R(c,580,434,24,7,'#e84a5a');L(c,578,446,562,434,'#5a3d26',3);L(c,606,446,620,436,'#5a3d26',3);
+  E(c,104,462,23,12,'#e8763d');C(c,125,451,10,'#e8763d');T(c,118,443,122,432,127,442,'#c95a2a');T(c,129,442,135,432,137,443,'#c95a2a');
+  E(c,79,455,15,8,'#e8763d',-.5);E(c,68,449,8,6,'#fff3e8',-.5);C(c,129,449,2,'#16264d');
   cloud(c,196,58,.8,'#31456e');cloud(c,452,150,.65,'#2b4066');cloud(c,84,196,.55,'#2b4066');
   // small companion planets + shooting star (same both sides)
   C(c,252,66,11,'#7ae0c8');c.strokeStyle='rgba(255,217,122,.8)';c.lineWidth=3;c.beginPath();c.ellipse(252,66,20,6,-.3,0,7);c.stroke();
@@ -218,6 +226,16 @@ function drawConservatory(c,v){
   // flower bush (diff 5: flower colour)
   C(c,128,352,42,'#357a52');C(c,92,372,30,'#2e6b4a');C(c,164,374,30,'#2e6b4a');
   for(const[fx,fy]of[[104,338],[140,326],[162,356],[118,368],[146,384]])star(c,fx,fy,9,v(5)?'#ffd97a':'#e84a5a');
+  // centre dressing: rose arch, terrariums, banana leaves, bunting (same both sides)
+  c.strokeStyle='#2e7d52';c.lineWidth=7;c.beginPath();c.arc(320,414,158,Math.PI*1.08,Math.PI*1.92);c.stroke();
+  for(let i=0;i<=14;i++){const a=Math.PI*(1.08+.84*i/14),ax=320+158*Math.cos(a),ay=414+158*Math.sin(a);
+    C(c,ax,ay,9,i%3?'#2e7d52':'#3e9a6a');if(i%2===0)star(c,ax,ay,6,['#e86ab0','#ffd97a','#ff8ab0'][i%3]);}
+  for(const tx of[232,408]){L(c,tx,96,tx,196,'#4a7a6a',2);c.globalAlpha=.35;C(c,tx,224,27,'#dff2ee');c.globalAlpha=1;
+    ring(c,tx,224,27,'#4a7a6a',3);plant(c,tx,238,.42,'#2e7d52');C(c,tx-9,220,4,'#e86ab0');C(c,tx+10,228,4,'#ffd97a');E(c,tx,248,17,6,'#6e4520');}
+  plant(c,196,404,1.05,'#357a52');plant(c,448,404,1.05,'#2e7d52');
+  stringLights(c,196,238,320,206,30,7);stringLights(c,320,206,448,238,30,7);
+  for(const[bx,by,bc3]of[[286,258,'#ff8ab0'],[356,246,'#7a5ae8'],[320,286,'#ffb84d']]){
+    E(c,bx-9,by,10,7,bc3,-.6);E(c,bx+9,by,10,7,bc3,.6);E(c,bx,by+2,3,9,'#31456e');}
   // fountain (diff 6: water colour/height), bird (diff 9)
   E(c,320,428,104,24,'#7fa6c9');E(c,320,420,104,24,'#a8cbe8');R(c,308,352,24,66,'#c9d4e4');E(c,320,352,52,13,'#a8cbe8');
   C(c,320,326,13,'#7fa6c9');
@@ -286,8 +304,11 @@ function drawPlatform(c,v){
   // carriage rivets, roof vents, destination board, headlamp glow
   for(let x=210;x<616;x+=26)C(c,x,266,3,'#a8cbe8');
   for(const vx of[262,368,474]){R(c,vx,222,42,16,'#245a75');L(c,vx+6,230,vx+36,230,'#7fa6c9',3);}
-  R(c,286,214,92,24,'#12203a');c.strokeStyle='#ffd97a';c.lineWidth=2;c.strokeRect(286,214,92,24);
-  c.fillStyle='#ffd97a';c.font='bold 14px Georgia';c.textAlign='center';c.fillText('STARLIGHT EXPRESS',332,231);
+  R(c,252,212,160,26,'#12203a');c.strokeStyle='#ffd97a';c.lineWidth=2;c.strokeRect(252,212,160,26);
+  c.fillStyle='#ffd97a';c.font='bold 14px Georgia';c.textAlign='center';c.fillText('STARLIGHT EXPRESS',332,230);
+  // garland on the sign, icicles, wreath on the tower (same both sides)
+  for(let x=206;x<618;x+=34)T(c,x,258,x+9,258,x+4.5,274,'rgba(220,238,255,.85)');
+  ring(c,106,262,15,'#2e7d52',7);C(c,94,252,4,'#e84a5a');C(c,118,252,4,'#ffd97a');C(c,106,276,4,'#e86ab0');
   c.globalAlpha=.25;C(c,612,344,30,'#ffe9a8');c.globalAlpha=1;C(c,612,344,9,'#fff3c8');ring(c,612,344,11,'#31456e',3);
   if(!v(4)){C(c,337,300,13,'#8a5a3d');E(c,337,330,17,12,'#e86ab0');C(c,337,288,13,'#3a2a1e');}
   // door (diff 5: open)
